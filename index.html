@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFAR NAMA | Content Studio</title>
+<style>
+:root{--bg:#101110;--panel:#1b1d1a;--panel2:#232520;--ink:#f2eee5;--muted:#b9b5aa;--gold:#c7a878;--line:#383a34;--green:#8dc7a2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111310,#191b17 65%,#101110);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:20px 16px 60px}.top{padding:24px 4px 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{letter-spacing:.22em;font-size:12px;color:var(--gold);font-weight:700}.title{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:10px 0}.sub{color:var(--muted);max-width:680px}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--gold);font-size:12px;margin:10px 6px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.wide{grid-column:1/-1}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:14px 0 6px;color:var(--gold)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;background:#11130f;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}textarea{min-height:90px;resize:vertical}button{background:var(--gold);color:#171713;border:0;border-radius:10px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5}.hint{font-size:12px;color:var(--muted)}.output{white-space:pre-wrap;background:#11130f;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:130px;font-size:14px}.links{display:flex;flex-wrap:wrap;gap:8px}.links a{color:var(--gold);border:1px solid var(--line);padding:9px 12px;border-radius:9px;text-decoration:none;font-size:13px}.daygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.day{padding:10px;border:1px solid var(--line);border-radius:10px;background:#141611;cursor:pointer}.day strong{display:block;color:var(--gold);font-size:12px}.day span{font-size:13px}.status{color:var(--green);font-size:13px;margin-top:8px}.footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.daygrid{grid-template-columns:repeat(2,1fr)}.wrap{padding:12px 12px 40px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand">SAFAR NAMA / CREATOR WORKSPACE</div>
+<div class="title">Your next story,<br><span style="color:var(--gold)">found for you.</span></div>
+<p class="sub">A simple AI research and episode planner for your Pakistan travel documentary. Pick a tour day, discover story angles, and generate a hook, voiceover, shot list, interview questions and social caption in one go.</p>
+<span class="tag">iPhone-first</span><span class="tag">Roman Urdu + English</span><span class="tag">Free AI API tier</span>
+</header>
+
+<div class="grid">
+<section class="card wide">
+<h2>1. Choose your travel day</h2>
+<div class="daygrid" id="days"></div>
+<label>Episode focus (optional — AI can suggest one)</label>
+<input id="focus" placeholder="e.g. people behind the journey, winter access, local culture">
+<label>What actually happened / what you noticed</label>
+<textarea id="notes" placeholder="Add a few real notes. Leave blank if you're starting from scratch. AI must not invent personal experiences."></textarea>
+</section>
+
+<section class="card">
+<h2>2. AI content engine</h2>
+<label>Gemini API key (free tier)</label>
+<input id="key" type="password" placeholder="Paste your Google AI Studio API key">
+<p class="hint">Get a key from Google AI Studio. It stays in this page only; this tool doesn't save or send it to any server except Google's API when you generate.</p>
+<label>Content format</label>
+<select id="format"><option>60–90 sec vertical documentary episode</option><option>3–5 minute YouTube mini-documentary</option><option>Instagram Reel / TikTok story</option><option>Final 10–15 minute documentary segment</option></select>
+<label>Language / tone</label>
+<select id="tone"><option>Natural Roman Urdu + conversational English, authentic and cinematic</option><option>Mostly Roman Urdu, simple and emotional</option><option>Conversational English with Roman Urdu phrases</option></select>
+<button id="generate">Find story + build episode</button>
+<button class="secondary" id="ideas">Give me 5 story ideas only</button>
+<div class="status" id="status"></div>
+</section>
+
+<section class="card">
+<h2>3. Trend & research shortcuts</h2>
+<p class="hint">Open live search pages for current inspiration. These don't claim to be verified trend rankings; review results and make your own original story.</p>
+<label>Search topic</label>
+<input id="search" value="Pakistan travel documentary winter Swat Kalam">
+<div class="links">
+<a id="yt" target="_blank" rel="noopener">YouTube search</a>
+<a id="trends" target="_blank" rel="noopener">Google Trends</a>
+<a id="web" target="_blank" rel="noopener">Web research</a>
+<a id="tt" target="_blank" rel="noopener">TikTok search</a>
+</div>
+<button class="secondary" id="refreshlinks">Update research links</button>
+</section>
+
+<section class="card wide">
+<h2>4. AI-generated episode package</h2>
+<p class="hint">Your result appears here. Copy it into your editing app or save as a text file.</p>
+<div class="output" id="result">Choose a day, add your notes, then press “Find story + build episode”.</div>
+<button id="copy" class="secondary">Copy result</button>
+<button id="download" class="secondary">Download episode plan (.txt)</button>
+</section>
+
+<section class="card wide">
+<h2>5. One-tap editing brief</h2>
+<p class="hint">Use this with your selected raw clips and voiceover in your AI video editor.</p>
+<div class="output" id="editbrief">Select a day to create the editing brief.</div>
+<button id="copybrief" class="secondary">Copy editing brief</button>
+</section>
+</div>
+<div class="footer">SAFAR NAMA Content Studio · Independent documentary storytelling · Verify facts, get interview consent, and show only what actually happened.</div>
+</div>
+<script>
+const itinerary=[
+["D01 · 26 Dec","Hyderabad departure / Rehman Baba Express","The Journey Begins"],
+["D02 · 27 Dec","Islamabad arrival","Strangers on the Same Journey"],
+["D03 · 28 Dec","Mingora, Malam Jabba, White Palace, Fizaghat, Swat Museum","Swat: Beyond the Scenery"],
+["D04 · 29 Dec","Kalam, Ushu Forest, Mahodand & Saifullah Lake (access permitting)","Into the Winter Silence"],
+["D05 · 30 Dec","Shangla Top to Balakot","The Road Has Its Own Stories"],
+["D06 · 31 Dec","Kiwai, Shogran, Siri Paye (access permitting), New Year","A New Year in the Mountains"],
+["D07 · 1 Jan","Murree, Patriata, Islamabad","One Country, Different Experiences"],
+["D08 · 2 Jan","Lok Virsa, Daman-e-Koh, train departure","The Stories We Carry Home"],
+["D09 · 3 Jan","Hyderabad arrival","The Journey Ends, The Story Remains"]
+];
+let selected=0;
+const days=document.getElementById("days");
+itinerary.forEach((d,i)=>{let b=document.createElement("button");b.className="day secondary";b.innerHTML=`<strong>${d[0]}</strong><span>${d[2]}</span>`;b.onclick=()=>selectDay(i);days.appendChild(b)});
+function selectDay(i){selected=i;[...days.children].forEach((b,j)=>b.style.borderColor=j===i?"#c7a878":"#383a34");document.getElementById("focus").placeholder="Suggested angle: "+itinerary[i][2];document.getElementById("editbrief").textContent=`SAFAR NAMA EDITOR BRIEF\nEpisode: ${itinerary[i][0]} — ${itinerary[i][2]}\nActual route: ${itinerary[i][1]}\nUse only my selected real footage, interviews and supplied voiceover. Build a documentary story with a strong opening hook, relevant B-roll, natural sound, genuine interview moments, restrained cinematic music, readable subtitles and a short reflective ending. Do not invent footage, facts, dialogue or experiences. Vertical 9:16, 60–90 seconds. Preserve the original voiceover and interview meaning.`;
+updateLinks();}
+selectDay(0);
+function updateLinks(){let q=document.getElementById("search").value||itinerary[selected][1];let enc=encodeURIComponent(q);document.getElementById("yt").href="https://www.youtube.com/results?search_query="+enc;document.getElementById("trends").href="https://trends.google.com/trends/explore?geo=PK&q="+enc;document.getElementById("web").href="https://www.google.com/search?q="+enc;document.getElementById("tt").href="https://www.tiktok.com/search?q="+enc;}
+document.getElementById("refreshlinks").onclick=updateLinks;document.getElementById("search").oninput=updateLinks;
+async function run(ideasOnly=false){
+let key=document.getElementById("key").value.trim();if(!key){document.getElementById("status").textContent="Add your Gemini API key first. Get one at aistudio.google.com.";return;}
+let d=itinerary[selected],notes=document.getElementById("notes").value,focus=document.getElementById("focus").value,format=document.getElementById("format").value,tone=document.getElementById("tone").value;
+document.getElementById("status").textContent="Researching and writing…";document.getElementById("generate").disabled=true;document.getElementById("ideas").disabled=true;
+let prompt=`You are SAFAR NAMA's documentary story producer and travel researcher. Create content for a Pakistani travel creator. Current tour day: ${d[0]}; actual route: ${d[1]}; episode title: ${d[2]}; user focus: ${focus||"Suggest a fresh story angle"}; user field notes: ${notes||"No real experience notes supplied yet. Do not invent personal experiences; mark them as placeholders."}; format: ${format}; language/tone: ${tone}.
+${ideasOnly?"Give 5 distinct documentary story ideas with hook, story question, visual approach and why viewers might care.":"Create a complete episode package with: 1) fresh story angle and central question, 2) 3 hook options, 3) storyboard/shot list with shot type and seconds, 4) voiceover script that clearly marks placeholders for unobserved experiences, 5) 5 interview questions for travellers/local guide, 6) sound/music notes, 7) editing timeline, 8) caption and title, 9) research facts to verify and credible source links if you know them. Make it practical to shoot on iPhone. Never fabricate local facts, current conditions, dialogue or personal experiences. Mention winter access uncertainty for Mahodand/Siri Paye when relevant. Do not imitate any named creator. Keep it authentic, cinematic, easy to follow, Roman Urdu friendly."}
+try{
+const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.8,maxOutputTokens:5000}})});
+const data=await res.json();if(!res.ok)throw new Error(data.error?.message||"API request failed");
+const text=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"No text returned.";
+document.getElementById("result").textContent=text;document.getElementById("status").textContent="Ready. Review facts and replace placeholders with real footage/experiences.";
+}catch(e){document.getElementById("status").textContent="Error: "+e.message+" — check key, connection and free-tier quota."}
+finally{document.getElementById("generate").disabled=false;document.getElementById("ideas").disabled=false;}
+}
+document.getElementById("generate").onclick=()=>run(false);document.getElementById("ideas").onclick=()=>run(true);
+document.getElementById("copy").onclick=()=>navigator.clipboard.writeText(document.getElementById("result").textContent).then(()=>alert("Copied"));
+document.getElementById("copybrief").onclick=()=>navigator.clipboard.writeText(document.getElementById("editbrief").textContent).then(()=>alert("Copied"));
+document.getElementById("download").onclick=()=>{let blob=new Blob([document.getElementById("result").textContent],{type:"text/plain"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="SAFAR_NAMA_Episode_Plan.txt";a.click();URL.revokeObjectURL(a.href);};
+</script>
+</body>
+</html>
